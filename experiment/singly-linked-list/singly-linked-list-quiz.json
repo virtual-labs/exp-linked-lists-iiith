@@ -40,15 +40,15 @@
       "answers": {
         "a": "The last node points to the first node",
         "b": "The last node points to itself",
-        "c": "The last node's next link contains NULL",
-        "d": "The last node is stored at the largest memory address"
+        "c": "The last node is stored at the largest memory address",
+        "d": "The last node's next link contains NULL"
       },
-      "correctAnswer": "c",
+      "correctAnswer": "d",
       "explanations": {
         "a": "Incorrect. Linking the last node to the first would make the list circular.",
         "b": "Incorrect. A self-link would create a cycle rather than mark the end of the list.",
-        "c": "Correct. The absence of a next node is represented by a NULL next link.",
-        "d": "Incorrect. Memory addresses do not determine which node is last in a linked list."
+        "c": "Incorrect. Memory addresses do not determine which node is last in a linked list.",
+        "d": "Correct. The absence of a next node is represented by a NULL next link."
       },
       "difficulty": "beginner"
     },
@@ -91,15 +91,15 @@
       "answers": {
         "a": "It must point to the deleted node",
         "b": "It must be set to the last node",
-        "c": "It must be updated to point to the former second node",
-        "d": "It must always be set to NULL"
+        "c": "It must always be set to NULL",
+        "d": "It must be updated to point to the former second node"
       },
-      "correctAnswer": "c",
+      "correctAnswer": "d",
       "explanations": {
         "a": "Incorrect. Keeping head at the deleted node would leave the list entry point referring to removed storage.",
         "b": "Incorrect. Deleting the first node does not require moving head directly to the last node.",
-        "c": "Correct. The next node becomes the first node, so head must refer to that node.",
-        "d": "Incorrect. NULL is appropriate only when there is no remaining node."
+        "c": "Incorrect. NULL is appropriate only when there is no remaining node.",
+        "d": "Correct. The next node becomes the first node, so head must refer to that node."
       },
       "difficulty": "intermediate"
     },

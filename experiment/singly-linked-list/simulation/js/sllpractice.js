@@ -458,11 +458,10 @@ function colorer(last) {
     }
 
     if (decider == 2) {
+      // busy stays set until nodeshift() finishes (it resets busy),
+      // so a click during the shift cannot start a second animation.
+      clearInterval(color_stopper);
       shift_stopper = setInterval(nodeshift, 1);
-      setTimeout(function () {
-        clearInterval(color_stopper);
-        busy = 0;
-      }, boxDist);
     }
     return;
   }
@@ -625,6 +624,7 @@ function insertAtTail() {
     clear();
     return;
   }
+  index = numbers.length;
   clear();
   document.getElementById("ins").innerHTML =
     "Next of last node is pointed to the new node. Next of new node is pointed to NULL.";
