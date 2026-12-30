@@ -396,11 +396,10 @@ function colorer(last) {
     }
 
     if (decider == 2) {
+      // busy stays set until nodeshift() finishes (it resets busy),
+      // so a click during the shift cannot start a second animation.
+      clearInterval(color_stopper);
       shift_stopper = setInterval(nodeshift, 1);
-      setTimeout(function () {
-        clearInterval(color_stopper);
-        busy = 0;
-      }, boxDist);
     }
     return;
   }
@@ -577,9 +576,11 @@ function check() {
     }
   }
   if (ansl == 1) {
-    document.getElementById("ins").innerHTML = "Wrong";
+    document.getElementById("ins").innerHTML =
+      "Wrong. Your list does not match the list in the question yet. Compare them and try again.";
   } else {
-    document.getElementById("ins").innerHTML = "Correct";
+    document.getElementById("ins").innerHTML =
+      "Correct! Your list matches the list in the question.";
   }
   clear();
 }

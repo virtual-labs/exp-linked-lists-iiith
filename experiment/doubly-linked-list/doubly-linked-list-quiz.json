@@ -72,17 +72,17 @@
     {
       "question": "5. Why is deleting a known node often simpler in a doubly linked list than in a singly linked list?",
       "answers": {
-        "a": "The doubly linked node provides direct access to its predecessor",
+        "a": "The node automatically deletes itself",
         "b": "Doubly linked lists store all nodes contiguously",
         "c": "Doubly linked lists do not require links",
-        "d": "The node automatically deletes itself"
+        "d": "The doubly linked node provides direct access to its predecessor"
       },
-      "correctAnswer": "a",
+      "correctAnswer": "d",
       "explanations": {
-        "a": "Correct. The previous link identifies the predecessor, allowing the neighboring links to be updated without searching from the head for that predecessor.",
+        "a": "Incorrect. Deletion still requires explicit updates to the relevant links and memory management.",
         "b": "Incorrect. Doubly linked nodes do not require contiguous memory.",
         "c": "Incorrect. Links are essential to the structure of a doubly linked list.",
-        "d": "Incorrect. Deletion still requires explicit updates to the relevant links and memory management."
+        "d": "Correct. The previous link identifies the predecessor, allowing the neighboring links to be updated without searching from the head for that predecessor."
       },
       "difficulty": "intermediate"
     },
@@ -91,15 +91,15 @@
       "answers": {
         "a": "Only the new node's data",
         "b": "Only the head pointer",
-        "c": "The neighboring nodes' links and the new node's previous and next links",
-        "d": "Every link in the list"
+        "c": "Every link in the list",
+        "d": "The neighboring nodes' links and the new node's previous and next links"
       },
-      "correctAnswer": "c",
+      "correctAnswer": "d",
       "explanations": {
         "a": "Incorrect. Data alone does not connect the new node to the list.",
         "b": "Incorrect. A local insertion does not generally require changing only the head pointer.",
-        "c": "Correct. The new node must be connected to both neighbors, and their corresponding links must be adjusted.",
-        "d": "Incorrect. The insertion is local and does not require changing every link."
+        "c": "Incorrect. The insertion is local and does not require changing every link.",
+        "d": "Correct. The new node must be connected to both neighbors, and their corresponding links must be adjusted."
       },
       "difficulty": "intermediate"
     },

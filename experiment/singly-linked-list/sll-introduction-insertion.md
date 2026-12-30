@@ -4,20 +4,24 @@ Now we have data type in our hand that our singly linked list is going to store.
 
 Next we need two pointers that mark the start and end of our singly linked list. Let us declare them:
 
+```c
 struct Node *head = NULL;
 struct Node *tail = NULL;
+```
 
 We have initialized these pointers with null to indicate that they do not hold the address of any data yet i.e. no data has been stored in the list yet.
 
 Now we are ready to insert the data in our singly linked list.
 First we allocate memory to store data as:
 
-struct Node *newNode = (Node*)malloc(sizeof(struct Node));
+```c
+struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
+```
 
 ### Insertion of elements into Singly Linked List
 
 
-Two cases may arise when we want to insert data at the front.
+Two cases may arise when we want to insert data:
 
 **Case – 1** : When the list is empty i.e. head = NULL
 
@@ -33,7 +37,7 @@ Here we can simply do head = tail = newNode(pointer)
 <img src="images/insertion-1.png"/>
 
 - Before insertion, both head and tail were null pointers.
-- After insertion, both head and tail are pointing to the node *a* .i.e. store node address of *a*.
+- After insertion, both head and tail are pointing to the node *a*, i.e. they store the node address of *a*.
 
 ### Insertion of node in Linked List (Case 2a)
 <img src="images/insertion-2a.png"/> 

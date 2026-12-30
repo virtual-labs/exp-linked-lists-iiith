@@ -384,11 +384,10 @@ function colorer(last) {
     }
 
     if (decider == 2) {
+      // busy stays set until nodeshift() finishes (it resets busy),
+      // so a click during the shift cannot start a second animation.
+      clearInterval(color_stopper);
       shift_stopper = setInterval(nodeshift, 1);
-      setTimeout(function () {
-        clearInterval(color_stopper);
-        busy = 0;
-      }, boxDist);
     }
     return;
   }
@@ -434,7 +433,7 @@ function searcher(val) {
         searchover = 1;
         drawBox(leftgap + i * boxDist, topgap, i, scolor);
         document.getElementById("ins").innerHTML =
-          "Value found at node " + (i + 1) + ".";
+          "Value found at position " + (i + 1) + ".";
         clearInterval(color_stopperb);
         if (decider == 5) busy = 0;
       } else drawBox(leftgap + i * boxDist, topgap, i, dcolor);
@@ -454,7 +453,7 @@ function searcher(val) {
       drawBox(leftgap + (numbers.length - 1) * boxDist, topgap, i, scolor);
       clearInterval(color_stopperb);
       document.getElementById("ins").innerHTML =
-        "Value found at node " + (numb + 1) + ".";
+        "Value found at position " + (numb + 1) + ".";
       if (decider == 5) busy = 0;
     } else drawBox(leftgap + (numbers.length - 1) * boxDist, topgap, i, dcolor);
   }
@@ -606,6 +605,12 @@ function search_num() {
   value = document.getElementById("toBeSearched").value;
   console.log("search_num: value to search=", value);
   clear();
+  if (value === "" || isNaN(parseInt(value, 10))) {
+    document.getElementById("ins").innerHTML =
+      "Invalid Entry! Please enter a valid number to search.";
+    busy = 0;
+    return;
+  }
   color_stopperb = setInterval(searcher, 500, value);
 }
 function deleter() {

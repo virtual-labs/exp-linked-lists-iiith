@@ -1,5 +1,6 @@
 //to test if input is busy or not
 var busy = 0;
+var MAX_NODES = 8;
 //Height and width of the boxes in linked lists
 var rectWidth = 40;
 var rectHeight = 50;
@@ -242,6 +243,13 @@ function renderer() {
     );
 }
 function array_maker() {
+  if (
+    (decider == 1 || decider == 2 || decider == 4) &&
+    numbers.length >= MAX_NODES
+  ) {
+    setObservation("Only 8 nodes are allowed");
+    return;
+  }
   if (decider == 1) {
     numbers.push(value);
     setObservation("Node with value " + value + " inserted at tail.");
@@ -305,11 +313,10 @@ function colorer(last) {
     }
 
     if (decider == 2) {
+      // busy stays set until nodeshift() finishes (it resets busy),
+      // so a click during the shift cannot start a second animation.
+      clearInterval(color_stopper);
       shift_stopper = setInterval(nodeshift, 1);
-      setTimeout(function () {
-        clearInterval(color_stopper);
-        busy = 0;
-      }, boxDist);
     }
     return;
   }
@@ -344,7 +351,8 @@ function searcher(val) {
       if (numbers[i] == val) {
         searchover = 1;
         drawBox(leftgap + i * boxDist, topgap, i, scolor);
-        document.getElementById("ins").innerHTML = "Value found!";
+        document.getElementById("ins").innerHTML =
+          "Value found at position " + (i + 1) + ".";
         clearInterval(color_stopperb);
         if (decider == 5) busy = 0;
       } else drawBox(leftgap + i * boxDist, topgap, i, dcolor);
@@ -363,7 +371,8 @@ function searcher(val) {
       searchover = 1;
       drawBox(leftgap + (numbers.length - 1) * boxDist, topgap, i, scolor);
       clearInterval(color_stopperb);
-      document.getElementById("ins").innerHTML = "Value found!";
+      document.getElementById("ins").innerHTML =
+        "Value found at position " + (numb + 1) + ".";
       if (decider == 5) busy = 0;
     } else drawBox(leftgap + (numbers.length - 1) * boxDist, topgap, i, dcolor);
   }
@@ -396,8 +405,8 @@ function insertAtHead() {
   keyc = 0;
   decider = 4;
 
-  if (numbers.length == 7) {
-    document.getElementById("ins").innerHTML = "Only 7 nodes are allowed";
+  if (numbers.length >= MAX_NODES) {
+    document.getElementById("ins").innerHTML = "Only 8 nodes are allowed";
     busy = 0;
     return;
   }
@@ -425,15 +434,15 @@ function insertAtTail() {
   }
   index = numbers.length;
 
-  if (numbers.length == 7) {
-    document.getElementById("ins").innerHTML = "Only 7 nodes are allowed";
+  if (numbers.length >= MAX_NODES) {
+    document.getElementById("ins").innerHTML = "Only 8 nodes are allowed";
     clear();
     busy = 0;
     return;
   }
   clear();
   document.getElementById("ins").innerHTML =
-    "Next of last node is pointed to the new node. Next of new node is pointed to NULL.";
+    "Next of last node is pointed to the new node. Next of new node is pointed to the head node.";
   color_stopper = setInterval(colorer, 500, index);
 }
 function insertAtNode() {
@@ -464,8 +473,8 @@ function insertAtNode() {
   }
   index = idx;
   value = val;
-  if (numbers.length == 7) {
-    document.getElementById("ins").innerHTML = "Only 7 nodes are allowed";
+  if (numbers.length >= MAX_NODES) {
+    document.getElementById("ins").innerHTML = "Only 8 nodes are allowed";
     clear();
     busy = 0;
     return;
@@ -488,17 +497,6 @@ function insertAtNode() {
     "Next of new node is pointed to the next of nth node. Next of nth node is pointed to the new node. Where n = " +
     index;
   color_stopper = setInterval(colorer, 500, index);
-}
-function search_num() {
-  if (busy == 1) {
-    clear();
-    return;
-  } else busy = 1;
-  decider = 5;
-  numb = 0;
-  value = document.getElementById("toBeSearched").value;
-  clear();
-  color_stopperb = setInterval(searcher, 500, value);
 }
 function deleter() {
   if (busy == 1) {
@@ -537,18 +535,13 @@ function search_num() {
   clear();
   if (val === "" || isNaN(parseInt(val, 10))) {
     document.getElementById("ins").innerHTML =
-      "Invalid input! Please enter a valid number to search.";
+      "Invalid Entry! Please enter a valid number to search.";
     busy = 0;
     return;
   }
-  var idx = numbers.indexOf(parseInt(val, 10));
-  if (idx === -1) {
-    document.getElementById("ins").innerHTML = "Value not found!";
-    busy = 0;
-    return;
-  }
-  document.getElementById("ins").innerHTML =
-    "Value found at position " + (idx + 1) + ".";
-  renderer();
-  busy = 0;
+  // Animate the search node by node (as in the DLL practice page).
+  decider = 5;
+  numb = 0;
+  value = val;
+  color_stopperb = setInterval(searcher, 500, value);
 }
