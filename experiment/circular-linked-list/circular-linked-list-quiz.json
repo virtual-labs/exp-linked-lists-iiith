@@ -4,17 +4,17 @@
     {
       "question": "1. What distinguishes a circular singly linked list from a standard singly linked list?",
       "answers": {
-        "a": "The last node links back to the first node",
+        "a": "Every node contains a previous pointer",
         "b": "Every node contains two data fields",
         "c": "Nodes must be stored consecutively",
-        "d": "Every node contains a previous pointer"
+        "d": "The last node links back to the first node"
       },
-      "correctAnswer": "a",
+      "correctAnswer": "d",
       "explanations": {
-        "a": "Correct. The last node links back to the first node, forming a cycle.",
+        "a": "Incorrect. A previous pointer is not required in a circular singly linked list.",
         "b": "Incorrect. Circularity does not require additional data fields in each node.",
         "c": "Incorrect. Circular linked lists do not require contiguous memory.",
-        "d": "Incorrect. A previous pointer is not required in a circular singly linked list."
+        "d": "Correct. The last node links back to the first node, forming a cycle."
       },
       "difficulty": "beginner"
     },
@@ -39,15 +39,15 @@
       "question": "3. Which traversal rule is important when traversing a circular linked list?",
       "answers": {
         "a": "Stop only when a NULL link is found",
-        "b": "Continue until the starting node is encountered again",
-        "c": "Move only toward lower memory addresses",
+        "b": "Move only toward lower memory addresses",
+        "c": "Continue until the starting node is encountered again",
         "d": "Visit the first node exactly twice before stopping"
       },
-      "correctAnswer": "b",
+      "correctAnswer": "c",
       "explanations": {
         "a": "Incorrect. A circular list may not contain a NULL link at its end.",
-        "b": "Correct. A traversal can stop when it returns to the starting node after completing one cycle.",
-        "c": "Incorrect. Node memory addresses do not determine traversal direction.",
+        "b": "Incorrect. Node memory addresses do not determine traversal direction.",
+        "c": "Correct. A traversal can stop when it returns to the starting node after completing one cycle.",
         "d": "Incorrect. Visiting the starting node twice is not itself a general traversal requirement."
       },
       "difficulty": "beginner"
@@ -90,16 +90,16 @@
       "question": "6. When inserting a node between two existing nodes in a circular singly linked list, which links normally need to be changed?",
       "answers": {
         "a": "Only the new node's data field",
-        "b": "The predecessor's next link and the new node's next link",
+        "b": "Only the head pointer",
         "c": "Every link in the list",
-        "d": "Only the head pointer"
+        "d": "The predecessor's next link and the new node's next link"
       },
-      "correctAnswer": "b",
+      "correctAnswer": "d",
       "explanations": {
         "a": "Incorrect. Changing only data does not connect the new node into the list.",
-        "b": "Correct. The predecessor must point to the new node, and the new node must point to the former successor.",
+        "b": "Incorrect. The head pointer alone cannot establish both required local connections.",
         "c": "Incorrect. Insertion is a local operation and does not require changing every link.",
-        "d": "Incorrect. The head pointer alone cannot establish both required local connections."
+        "d": "Correct. The predecessor must point to the new node, and the new node must point to the former successor."
       },
       "difficulty": "intermediate"
     },
@@ -123,16 +123,16 @@
     {
       "question": "8. Why can a circular linked list be useful for repeatedly cycling through a collection of nodes?",
       "answers": {
-        "a": "Its links naturally return traversal to the first node after the last node",
+        "a": "It provides constant-time access by index",
         "b": "It automatically sorts the nodes after each traversal",
-        "c": "It provides constant-time access by index",
+        "c": "Its links naturally return traversal to the first node after the last node",
         "d": "It removes the need to store node links"
       },
-      "correctAnswer": "a",
+      "correctAnswer": "c",
       "explanations": {
-        "a": "Correct. The link from the last node back to the first allows traversal to continue around the collection.",
+        "a": "Incorrect. Circularity does not provide indexed random access.",
         "b": "Incorrect. Circular linking does not perform sorting.",
-        "c": "Incorrect. Circularity does not provide indexed random access.",
+        "c": "Correct. The link from the last node back to the first allows traversal to continue around the collection.",
         "d": "Incorrect. Links are necessary to connect the nodes and maintain the cycle."
       },
       "difficulty": "advanced"

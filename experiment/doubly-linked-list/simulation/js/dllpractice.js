@@ -7,6 +7,7 @@ var nWidth = 127;
 var nHeight = 93 * 0.9;
 //Initial numbers array
 var numbers = [];
+var MAX_NODES = 8;
 //Length of side of head in linked list
 var headSize = 50;
 var decider = 0;
@@ -303,6 +304,13 @@ function renderer() {
   ctx.closePath();
 }
 function array_maker() {
+  if (
+    (decider == 1 || decider == 2 || decider == 4) &&
+    numbers.length >= MAX_NODES
+  ) {
+    setObservation("Only 8 nodes are allowed");
+    return;
+  }
   if (decider == 1) {
     numbers.push(value);
     setObservation("Node with value " + value + " inserted at tail.");
@@ -376,11 +384,10 @@ function colorer(last) {
     }
 
     if (decider == 2) {
+      // busy stays set until nodeshift() finishes (it resets busy),
+      // so a click during the shift cannot start a second animation.
+      clearInterval(color_stopper);
       shift_stopper = setInterval(nodeshift, 1);
-      setTimeout(function () {
-        clearInterval(color_stopper);
-        busy = 0;
-      }, boxDist);
     }
     return;
   }
@@ -426,7 +433,7 @@ function searcher(val) {
         searchover = 1;
         drawBox(leftgap + i * boxDist, topgap, i, scolor);
         document.getElementById("ins").innerHTML =
-          "Value found at node " + (i + 1) + ".";
+          "Value found at position " + (i + 1) + ".";
         clearInterval(color_stopperb);
         if (decider == 5) busy = 0;
       } else drawBox(leftgap + i * boxDist, topgap, i, dcolor);
@@ -446,7 +453,7 @@ function searcher(val) {
       drawBox(leftgap + (numbers.length - 1) * boxDist, topgap, i, scolor);
       clearInterval(color_stopperb);
       document.getElementById("ins").innerHTML =
-        "Value found at node " + (numb + 1) + ".";
+        "Value found at position " + (numb + 1) + ".";
       if (decider == 5) busy = 0;
     } else drawBox(leftgap + (numbers.length - 1) * boxDist, topgap, i, dcolor);
   }
@@ -488,7 +495,7 @@ function insertAtHead() {
   index = 0;
   keyc = 0;
   decider = 4;
-  if (numbers.length == 8) {
+  if (numbers.length >= MAX_NODES) {
     document.getElementById("ins").innerHTML = "Only 8 nodes are allowed";
     busy = 0;
     clear();
@@ -524,8 +531,8 @@ function insertAtTail() {
   }
   index = numbers.length; // Set index to the current length of the numbers array
   decider = 1; // Set decider to 1 for tail insertion
-  if (numbers.length == 7) {
-    document.getElementById("ins").innerHTML = "Only 7 nodes are allowed";
+  if (numbers.length >= MAX_NODES) {
+    document.getElementById("ins").innerHTML = "Only 8 nodes are allowed";
     clear();
     busy = 0;
     return;
@@ -569,7 +576,7 @@ function insertAtNode() {
     clear();
     return;
   }
-  if (numbers.length >= 8) {
+  if (numbers.length >= MAX_NODES) {
     document.getElementById("ins").innerHTML = "Only 8 nodes are allowed";
     busy = 0;
     clear();
@@ -598,6 +605,12 @@ function search_num() {
   value = document.getElementById("toBeSearched").value;
   console.log("search_num: value to search=", value);
   clear();
+  if (value === "" || isNaN(parseInt(value, 10))) {
+    document.getElementById("ins").innerHTML =
+      "Invalid Entry! Please enter a valid number to search.";
+    busy = 0;
+    return;
+  }
   color_stopperb = setInterval(searcher, 500, value);
 }
 function deleter() {

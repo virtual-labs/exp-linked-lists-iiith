@@ -80,6 +80,22 @@ There are three main cases for deletion:
 
 ---
 
+### Time Complexity of Doubly Linked List Operations
+
+| Operation | Time complexity |
+|---|---|
+| Insert at head | O(1) |
+| Insert at tail | O(1) with a tail pointer, O(n) without one |
+| Insert after a given node | O(1) |
+| Delete the head node | O(1) |
+| Delete the tail node | O(1) with a tail pointer (its `prev` gives the new tail), O(n) without one |
+| Delete a given node (pointer to it known) | O(1) |
+| Delete a node with a given value, or search | O(n) |
+
+Each node stores two extra pointers (`prev` and `next`), so a doubly linked list uses more memory than a singly linked list with the same data.
+
+---
+
 ### Advantages of Doubly Linked List
 
 - Can be traversed in both directions.
